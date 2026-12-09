@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duolingo Admin Panel</title>
+    <link rel="stylesheet" href="index.html">
+</head>
+<
+<div id="loginPage" class="login-page">
+    <div class="login-box">
+        <h1>🦉 Admin Login</h1>
+        <p>Admin panelga xush kelibsiz!</p>
+
+        <input id="adminUser" placeholder="Admin login">
+        <input id="adminPass" type="password" placeholder="Parol">
+
+        <button onclick="adminLogin()">Kirish</button>
+        <p id="loginError"></p>
+    </div>
+</div>
+
+<div id="adminPanel" class="hidden">
+
+    <aside class="sidebar">
+        <h2>🦉 Duolingo</h2>
+        <p class="admin-label">ADMIN PANEL</p>
+
+        <button onclick="showPage('dashboard')">📊 Dashboard</button>
+        <button onclick="showPage('users')">👥 Foydalanuvchilar</button>
+        <button onclick="showPage('courses')">📚 Kurslar</button>
+        <button onclick="showPage('lessons')">📝 Darslar</button>
+        <button onclick="showPage('ranking')">🏆 Reyting</button>
+        <button onclick="showPage('settings')">⚙️ Sozlamalar</button>
+
+        <button class="logout" onclick="logout()">🚪 Chiqish</button>
+    </aside>
+
+    <main class="content">
+
+        <header>
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Saytingiz boshqaruv markazi</p>
+            </div>
+            <div class="admin-profile">👨‍💻 Admin</div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>👥 Foydalanuvchilar</h3>
+                    <h1 id="totalUsers">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>📚 Kurslar</h3>
+                    <h1 id="totalCourses">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>📝 Darslar</h3>
+                    <h1 id="totalLessons">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>⭐ Jami XP</h3>
+                    <h1 id="totalXP">0</h1>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Oxirgi foydalanuvchilar</h2>
+                <div id="recentUsers"></div>
+            </div>
+
+        </section>
+
+        <!-- USERS -->
+        <section id="users" class="page hidden">
+            <div class="card">
+                <h2>Foydalanuvchilar</h2>
+
+                <input id="searchUser" placeholder="Foydalanuvchi qidirish..." oninput="renderUsers()">
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ism</th>
+                                <th>Yosh</th>
+                                <th>XP</th>
+                                <th>Amal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- COURSES -->
+        <section id="courses" class="page hidden">
+            <div class="card">
+                <h2>Kurs qo‘shish</h2>
+
+                <input id="courseName" placeholder="Kurs nomi">
+                <input id="courseIcon" placeholder="Emoji (masalan 🇬🇧)">
+                <button onclick="addCourse()">+ Kurs qo‘shish</button>
+
+                <div id="courseList"></div>
+            </div>
+        </section>
+
+        <!-- LESSONS -->
+        <section id="lessons" class="page hidden">
+            <div class="card">
+                <h2>Yangi dars qo‘shish</h2>
+
+                <input id="lessonName" placeholder="Dars nomi">
+                <input id="lessonCourse" placeholder="Kurs nomi">
+                <button onclick="addLesson()">+ Dars qo‘shish</button>
+
+                <div id="lessonList"></div>
+            </div>
+        </section>
+
+        <!-- RANKING -->
+        <section id="ranking" class="page hidden">
+            <div class="card">
+                <h2>🏆 O‘quvchilar reytingi</h2>
+                <div id="rankingList"></div>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="page hidden">
+            <div class="card">
+                <h2>Sozlamalar</h2>
+                <p>Admin panel nomi</p>
+                <input id="siteName" value="Duolingo">
+                <button onclick="saveSettings()">Saqlash</button>
+                <p id="settingsMessage"></p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
+>

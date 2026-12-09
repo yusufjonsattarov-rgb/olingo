@@ -1,0 +1,290 @@
+repository/
+├── index.html
+├── style.css
+├── script.js
+└── images/
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tilchi — til o'rganish</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Kirish / Ro'yxatdan o'tish -->
+  <main id="auth" class="screen auth">
+    <section class="auth-left">
+      <div class="auth-box">
+        <div class="logo auth-logo">Tilchi</div>
+        <h1 id="authTitle">Yangi tilni o‘rganish — <span>oson.</span></h1>
+        <p class="auth-sub">Har kuni ozgina mashq qiling. Yangi so‘zlarni o‘rganing va maqsadingizga yeting.</p>
+
+        <div class="seg" role="tablist">
+          <button type="button" class="seg-btn" data-mode="login" role="tab">Kirish</button>
+          <button type="button" class="seg-btn active" data-mode="register" role="tab">Ro‘yxatdan o‘tish</button>
+        </div>
+
+        <form id="authForm" novalidate>
+          <label class="field">
+            <span>Foydalanuvchi nomi</span>
+            <input id="authUser" type="text" placeholder="Masalan, ali_2000" autocomplete="username">
+          </label>
+
+          <div class="field avatar-field" id="avatarField">
+            <div class="avatar-preview" id="avatarPreview">U</div>
+            <label class="avatar-input">
+              <span>Avatar qo‘yish</span>
+              <input id="authFile" type="file" accept="image/png,image/jpeg,image/webp">
+              <small>PNG, JPG yoki WEBP · 5 MB gacha</small>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Parol</span>
+            <input id="authPass" type="password" placeholder="Kamida 6 ta belgi" autocomplete="current-password">
+          </label>
+
+          <label class="field" id="pass2Field">
+            <span>Parolni tasdiqlang</span>
+            <input id="authPass2" type="password" placeholder="Parolni qayta kiriting" autocomplete="new-password">
+          </label>
+
+          <p id="authErr" class="auth-err" role="alert"></p>
+          <button id="authSubmit" class="btn auth-btn" type="submit">Hisob yaratish</button>
+        </form>
+        <button type="button" class="guest-link" id="guestBtn">Mehmon sifatida davom etish</button>
+      </div>
+    </section>
+
+    <section class="auth-right" aria-hidden="true">
+      <div class="ring r1"></div><div class="ring r2"></div>
+      <div class="bubble b1">Hello! 👋</div>
+      <div class="bubble b2">¡Hola!</div>
+      <svg class="mascot" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="150" cy="262" rx="82" ry="11" fill="#bfdcc9"/>
+        <path d="M146 78 C128 56 124 38 130 22 C150 30 160 56 150 80Z" fill="#4c9a6e"/>
+        <path d="M168 78 C170 56 176 40 190 30 C198 52 190 72 174 82Z" fill="#4c9a6e"/>
+        <rect x="70" y="72" width="160" height="186" rx="78" fill="#2f7a52"/>
+        <rect x="70" y="66" width="160" height="186" rx="78" fill="#5aab7c"/>
+        <ellipse cx="116" cy="150" rx="6" ry="8" fill="#17402a"/>
+        <ellipse cx="188" cy="150" rx="6" ry="8" fill="#17402a"/>
+        <path d="M138 170 Q152 182 166 170" stroke="#17402a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </section>
+  </main>
+
+  <!-- Bosh sahifa (landing): foydalanuvchilarni jalb qilish -->
+  <main id="landing" class="screen landing">
+    <nav class="land-nav">
+      <div class="logo">Tilchi</div>
+      <button class="link-btn" data-auth="login">Kirish</button>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Tilni o'ynab o'rganing. Kuniga 5 daqiqa yetadi.</h1>
+        <p>Qisqa darslar, ballar va haftalik liga. Ro'yxatdan o'tmasdan hoziroq boshlang.</p>
+        <button class="btn cta" data-auth="register">Bepul boshlash</button>
+      </div>
+
+      <div class="demo" aria-label="Sinov savoli">
+        <p class="demo-q">Bu so'zni tarjima qiling</p>
+        <div class="demo-word">Water</div>
+        <div class="demo-opts" id="demoOpts">
+          <button class="option" data-ok="0">Non</button>
+          <button class="option" data-ok="1">Suv</button>
+          <button class="option" data-ok="0">Sut</button>
+        </div>
+        <p class="demo-fb" id="demoFb">Birini bosib ko'ring</p>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feat"><div class="ic">⚡</div><h3>Qisqa darslar</h3><p>Har bir dars 3–5 daqiqa. Ish yoki o'qish orasida ham ulgurasiz.</p></div>
+      <div class="feat"><div class="ic">🔥</div><h3>Kunlik seriya</h3><p>Har kuni mashq qiling, seriyangiz uzilib qolmasin.</p></div>
+      <div class="feat"><div class="ic">🏆</div><h3>Haftalik liga</h3><p>Boshqalar bilan ball yig'ishda bellashing va ligadan ligaga ko'tariling.</p></div>
+    </section>
+
+    <section class="signup">
+      <h2>Yangiliklardan xabardor bo'ling</h2>
+      <p>Yangi darslar chiqqanda sizga xabar beramiz.</p>
+      <form id="leadForm" class="lead-form">
+        <input id="leadEmail" type="email" placeholder="Email manzilingiz" required aria-label="Email">
+        <button class="btn" type="submit">Obuna bo'lish</button>
+      </form>
+      <p id="leadMsg" class="lead-msg"></p>
+    </section>
+  </main>
+
+  <header id="topbar" class="topbar">
+    <div class="logo">Tilchi</div>
+    <div class="stats">
+      <span id="userChip" class="user-chip"></span>
+      <span title="Ketma-ket kunlar">🔥 <b id="streak">0</b></span>
+      <span title="Ball">⭐ <b id="xp">0</b></span>
+      <span title="Jonlar">❤️ <b id="hearts">5</b></span>
+    </div>
+  </header>
+
+  <nav id="tabs" class="tabs">
+    <div class="logo nav-logo">Tilchi</div>
+    <button class="tab active" data-screen="home">📚 Darslar</button>
+    <button class="tab" data-screen="league">🏆 Liga</button>
+    <button class="tab" data-screen="settings">⚙️ Sozlamalar</button>
+  </nav>
+
+  <!-- Sozlamalar / Akkaunt -->
+  <main id="settings" class="screen">
+    <h1>Sozlamalar</h1>
+    <p class="sub">Akkaunt va ilova sozlamalari</p>
+
+    <section class="set-card profile">
+      <div class="avatar-preview big" id="setAvatar"></div>
+      <div>
+        <h2 id="setName"></h2>
+        <p id="setMeta" class="set-meta"></p>
+      </div>
+    </section>
+
+    <section id="guestBox" class="set-card">
+      <h3>Siz hisobga kirmagansiz</h3>
+      <p class="set-meta">Ro‘yxatdan o‘ting, shunda avatar va parol sozlamalaridan foydalana olasiz.</p>
+      <div class="btn-row">
+        <button class="btn" id="setLogin" type="button">Kirish</button>
+        <button class="link-btn" id="setRegister" type="button">Ro‘yxatdan o‘tish</button>
+      </div>
+    </section>
+
+    <div id="accBox">
+      <section class="set-card">
+        <h3>Avatar</h3>
+        <input id="setFile" type="file" accept="image/png,image/jpeg,image/webp">
+        <p id="setAvMsg" class="set-msg"></p>
+      </section>
+
+      <section class="set-card">
+        <h3>Parolni o‘zgartirish</h3>
+        <form id="passForm" novalidate>
+          <label class="field"><span>Hozirgi parol</span><input id="oldPass" type="password" autocomplete="current-password"></label>
+          <label class="field"><span>Yangi parol</span><input id="newPass" type="password" placeholder="Kamida 6 ta belgi" autocomplete="new-password"></label>
+          <p id="passMsg" class="set-msg"></p>
+          <button class="btn" type="submit">Saqlash</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="set-card">
+      <h3>Ko‘rinish</h3>
+      <div class="seg three" id="themeSeg">
+        <button type="button" class="seg-btn" data-theme="auto">Avto</button>
+        <button type="button" class="seg-btn" data-theme="light">Yorug‘</button>
+        <button type="button" class="seg-btn" data-theme="dark">Qorong‘i</button>
+      </div>
+    </section>
+
+    <section class="set-card">
+      <h3>Hisob va ma’lumotlar</h3>
+      <div class="btn-col">
+        <button class="link-btn" id="logoutBtn" type="button">Chiqish</button>
+        <button class="link-btn danger" id="resetBtn" type="button">Natijalarni nolga tushirish</button>
+        <button class="link-btn danger" id="deleteBtn" type="button">Hisobni o‘chirish</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Liga sahifasi -->
+  <main id="league" class="screen">
+    <div id="tiers" class="tiers" aria-label="Ligalar"></div>
+    <h1 id="leagueName"></h1>
+    <p class="sub" id="leagueSub"></p>
+    <div class="league-timer" id="leagueTimer"></div>
+    <div id="leagueBanner" class="league-banner" hidden></div>
+    <ol id="board" class="board"></ol>
+    <p id="leagueHint" class="legend"></p>
+  </main>
+
+  <!-- Bosh sahifa: darslar yo'li -->
+  <main id="home" class="screen dash active">
+    <div class="dash-main">
+      <div class="unit-banner">
+        <div>
+          <small>1-BO‘LIM · INGLIZ TILI</small>
+          <h2>Boshlang‘ich daraja</h2>
+          <span id="unitProg" class="unit-prog"></span>
+        </div>
+        <div class="unit-ic">📖</div>
+      </div>
+      <div id="path" class="path"></div>
+    </div>
+
+    <aside class="dash-side">
+      <div class="side-stats">
+        <span title="Ketma-ket kunlar">🔥 <b id="dStreak">0</b></span>
+        <span title="Ball">⭐ <b id="dXp">0</b></span>
+        <span title="Jonlar">❤️ <b id="dHearts">5</b></span>
+      </div>
+
+      <section class="side-card">
+        <div class="side-head"><h3>Liga</h3><button type="button" class="text-link" id="dLeagueBtn">Ko‘rish</button></div>
+        <div class="league-mini">
+          <div class="lg-icon" id="dLeagueIcon">🥉</div>
+          <div><b id="dLeagueName"></b><p id="dLeagueText"></p></div>
+        </div>
+      </section>
+
+      <section class="side-card">
+        <div class="side-head"><h3>Kunlik vazifalar</h3></div>
+        <ul id="dQuests" class="quests"></ul>
+      </section>
+
+      <section class="side-card" id="dProfile"></section>
+    </aside>
+  </main>
+
+  <!-- Dars ekrani -->
+  <main id="lesson" class="screen">
+    <div class="lesson-head">
+      <button id="closeBtn" class="close" aria-label="Chiqish">✕</button>
+      <div class="progress"><div id="bar" class="bar"></div></div>
+    </div>
+    <section class="question-box">
+      <h2 id="prompt"></h2>
+      <div id="word" class="word"></div>
+      <div id="options" class="options"></div>
+    </section>
+    <footer id="feedback" class="feedback">
+      <div class="msg">
+        <strong id="fbTitle"></strong>
+        <span id="fbText"></span>
+      </div>
+      <button id="checkBtn" class="btn" disabled>Tekshirish</button>
+    </footer>
+  </main>
+
+  <!-- Natija ekrani -->
+  <main id="result" class="screen">
+    <div class="result-card">
+      <div class="big" id="resultEmoji">🎉</div>
+      <h2 id="resultTitle">Dars tugadi!</h2>
+      <p id="resultText"></p>
+      <button id="homeBtn" class="btn">Davom etish</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<label class="field" id="birthField">
+  <span>Tug‘ilgan kun</span>
+  <input id="authBirth" type="date">
+</label>
+<p id="setInfo" class="set-meta"></p>
+<section class="set-card">
+  <h3>Tug‘ilgan kun</h3>
+  <form id="birthForm" class="inline-form" novalidate>
+    <input id="setBirth" type="date" aria-label="Tug‘ilgan kun">
+    <button class="btn" type="submit">Saqlash</button>
+  </form>
+  <p id="birthMsg" class="set-msg"></p>
+</section>
